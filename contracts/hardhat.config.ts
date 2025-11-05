@@ -4,6 +4,9 @@ import "@nomicfoundation/hardhat-toolbox";
 const config: HardhatUserConfig = {
   solidity: "0.8.20",
   networks: {
+    localhost: {
+      url: 'http://127.0.0.1:8545'
+    },
     ganache: {
       // rpc url, change it according to your ganache configuration
       url: 'http://localhost:8545',

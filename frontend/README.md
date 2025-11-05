@@ -6,6 +6,8 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 In the project directory, you can run:
 
+ssh -L 8545:localhost:8545 yuke@221.12.22.151
+
 ### `npm start`
 
 Runs the app in the development mode.\

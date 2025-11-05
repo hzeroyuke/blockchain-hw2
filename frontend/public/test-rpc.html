@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RPC Connection Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        pre { background: #f4f4f4; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Hardhat RPC Connection Test</h1>
+
+    <h2>Test 1: Direct RPC Call (localhost:8545)</h2>
+    <button onclick="testDirectRPC()">Test Direct RPC</button>
+    <pre id="directResult">Click button to test...</pre>
+
+    <h2>Test 2: MetaMask Provider</h2>
+    <button onclick="testMetaMask()">Test MetaMask</button>
+    <pre id="metamaskResult">Click button to test...</pre>
+
+    <h2>Test 3: Contract Code Check</h2>
+    <button onclick="checkContractCode()">Check Contract Code</button>
+    <pre id="contractResult">Click button to test...</pre>
+
+    <script>
+        const CONTRACT_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+
+        async function testDirectRPC() {
+            const result = document.getElementById('directResult');
+            result.innerHTML = 'Testing...';
+
+            try {
+                const response = await fetch('http://localhost:8545', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'eth_blockNumber',
+                        params: [],
+                        id: 1
+                    })
+                });
+
+                const data = await response.json();
+                const blockNum = parseInt(data.result, 16);
+                result.innerHTML = `<span class="success">✅ Connected!</span>\nBlock Number: ${blockNum}\nRaw: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Error:</span>\n${error.message}`;
+            }
+        }
+
+        async function testMetaMask() {
+            const result = document.getElementById('metamaskResult');
+            result.innerHTML = 'Testing...';
+
+            if (typeof window.ethereum === 'undefined') {
+                result.innerHTML = '<span class="error">❌ MetaMask not installed</span>';
+                return;
+            }
+
+            try {
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                const blockNum = await window.ethereum.request({ method: 'eth_blockNumber' });
+
+                result.innerHTML = `<span class="success">✅ MetaMask Connected!</span>
+Account: ${accounts[0]}
+Chain ID: ${chainId} (${parseInt(chainId, 16)})
+Block Number: ${parseInt(blockNum, 16)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Error:</span>\n${error.message}`;
+            }
+        }
+
+        async function checkContractCode() {
+            const result = document.getElementById('contractResult');
+            result.innerHTML = 'Checking...';
+
+            if (typeof window.ethereum === 'undefined') {
+                result.innerHTML = '<span class="error">❌ MetaMask not installed</span>';
+                return;
+            }
+
+            try {
+                const code = await window.ethereum.request({
+                    method: 'eth_getCode',
+                    params: [CONTRACT_ADDRESS, 'latest']
+                });
+
+                const hasCode = code !== '0x';
+                result.innerHTML = `Contract Address: ${CONTRACT_ADDRESS}
+Code: ${code.substring(0, 100)}...
+Length: ${code.length} bytes
+Has Contract: ${hasCode ? '<span class="success">✅ YES</span>' : '<span class="error">❌ NO</span>'}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Error:</span>\n${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

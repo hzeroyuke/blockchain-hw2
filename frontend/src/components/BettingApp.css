@@ -1,0 +1,192 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  margin: 0 0 20px 0;
+}
+
+.account-info {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.account-info p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 5px;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background: #5568d3;
+}
+
+.btn-secondary {
+  background: #48bb78;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 5px;
+  transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+  background: #38a169;
+}
+
+.create-activity {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.create-activity h2 {
+  margin-top: 0;
+  color: #2d3748;
+}
+
+.create-activity input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.activities {
+  margin-top: 30px;
+}
+
+.activities h2 {
+  color: #2d3748;
+  margin-bottom: 20px;
+}
+
+.activity-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #667eea;
+}
+
+.activity-card h3 {
+  margin-top: 0;
+  color: #2d3748;
+}
+
+.activity-card p {
+  margin: 8px 0;
+  color: #4a5568;
+}
+
+.choices {
+  margin: 15px 0;
+  padding: 15px;
+  background: #f7fafc;
+  border-radius: 6px;
+}
+
+.choice {
+  padding: 10px;
+  margin: 5px 0;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.winner {
+  color: #f6ad55;
+  font-weight: bold;
+}
+
+.betting-form {
+  margin-top: 20px;
+  padding: 20px;
+  background: #edf2f7;
+  border-radius: 8px;
+}
+
+.betting-form h4 {
+  margin-top: 0;
+  color: #2d3748;
+}
+
+.betting-form select,
+.betting-form input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.betting-form label {
+  display: block;
+  margin: 10px 0;
+  color: #4a5568;
+}
+
+.betting-form input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.admin-controls {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fff5f5;
+  border-radius: 8px;
+  border: 1px solid #feb2b2;
+}
+
+.admin-controls h4 {
+  margin-top: 0;
+  color: #c53030;
+}
+
+.admin-controls select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #fc8181;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
